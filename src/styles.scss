@@ -1,0 +1,9 @@
+@use "assets/scss/app.scss";
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Helvetica Neue", sans-serif;
+  color: var(--text-900);
+  background: var(--bg-page);
+}
