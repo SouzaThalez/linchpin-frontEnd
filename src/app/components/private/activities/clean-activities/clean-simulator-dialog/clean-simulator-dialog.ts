@@ -13,7 +13,7 @@ export class CleanSimulatorDialog {
 
    form: FormGroup;
   checked = false;
-  textMsg = 'Nenhum achado foi informado.';
+  textMsg = 'Nenhum achado foi encontrado!';
 
   constructor(
     private fb: FormBuilder,

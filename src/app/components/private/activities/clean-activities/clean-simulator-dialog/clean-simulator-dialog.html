@@ -27,7 +27,7 @@
     <form class="dialog-body" [formGroup]="form">
         <div class="dialog-container">
              <div class="dialog-title-inline">
-                <h2>Categoria</h2>
+                <h2>Limpeza</h2>
             </div>
             <h2 class="categ-title">Data da limpeza</h2>
         </div>
@@ -44,16 +44,14 @@
                            <div class="cleaning-desc">
                 <ng-container *ngIf="selectedCleaningCategory === 'primária'; else secondaryDesc">
                     <p>
-                        <strong>Limpeza primária</strong>: higienização rápida e superficial, feita logo após o uso do
-                        simulador,
-                        usando produto indicado pelo laboratório.
+                        <strong>Primária</strong>: higienização rápida e superficial, feita logo após o uso do
+                        simulador, usando produto indicado pelo laboratório.
                     </p>
                 </ng-container>
                 <ng-template #secondaryDesc>
                     <p>
-                        <strong>Limpeza secundária</strong>: limpeza mais completa, incluindo pontos de maior contato e
-                        partes
-                        móveis, podendo exigir produto específico e registro detalhado.
+                        <strong>Secundária</strong>: limpeza mais completa, incluindo pontos de maior contato e
+                        partesmóveis.
                     </p>
                 </ng-template>
             </div>

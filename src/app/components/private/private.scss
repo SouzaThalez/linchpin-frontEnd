@@ -33,30 +33,9 @@
   padding-top: 10px;
   padding-right: 10px;
 
-  .search {
-    flex: 1;
-    min-width: 260px;
-    max-width: 560px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    background: var(--muted-100);
-    border: 1px solid var(--muted-200);
-    border-radius: 14px;
-    padding: 10px 12px;
-
-    .icon { color: #90a3b2; display: inline-flex; }
-    input {
-      border: 0;
-      outline: 0;
-      background: transparent;
-      width: 100%;
-      color: var(--text-900);
-      font-size: 14px;
-      &::placeholder { color: #9ab0c4; }
-    }
+  .welcome{
+        padding-left: 20px;
   }
-
   .mc-header__actions {
     margin-left: auto;
     display: flex;
