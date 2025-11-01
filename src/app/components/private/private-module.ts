@@ -6,6 +6,10 @@ import { SidePanel } from './side-panel/side-panel';
 import { Private } from './private';
 import { MyLesson } from './my-lesson/my-lesson';
 import { Activities } from './activities/activities';
+import { CleanActivities } from './activities/clean-activities/clean-activities';
+import { LessonActivities } from './activities/lesson-activities/lesson-activities';
+import { ManitenceActivities } from './activities/manitence-activities/manitence-activities';
+import { FormsModule } from '@angular/forms';
 
 
 @NgModule({
@@ -13,11 +17,15 @@ import { Activities } from './activities/activities';
     Private,
     SidePanel,
     MyLesson,
-    Activities
+    Activities,
+    CleanActivities,
+    LessonActivities,
+    ManitenceActivities
   ],
   imports: [
     CommonModule,
-    PrivateRoutingModule
+    PrivateRoutingModule,
+    FormsModule
   ]
 })
 export class PrivateModule { }

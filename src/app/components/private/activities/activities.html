@@ -1,32 +1,19 @@
 <div class="page">
+
   <div class="page-title">
     <span class="page-title-text">Atividades</span>
   </div>
 
-  <!-- bloco de cards -->
   <div class="team-panel">
 
-    <!-- <div class="panel-header">
-      <div>
-        <h2 class="panel-title">Antes de começar…</h2>
-        <p class="panel-subtitle">
-          Confirme quem está autorizado para acessar as aulas.
-        </p>
-      </div>
-      <div class="panel-progress">
-        <span class="progress-label">Etapa 1 de 6</span>
-        <div class="progress-bar">
-          <div class="progress-fill" style="width: 18%;"></div>
-        </div>
-      </div>
-    </div> -->
-
-    <!-- grupo 1 -->
-    <div class="cards-block">
-      <div class="cards-block-title">Registre uma atividade</div>
+    <div class="cards-block b-header">
+    
       <div class="cards-grid">
         <!-- card 1 -->
-        <article class="person-card is-authorized is-you">
+        <article 
+          class="person-card is-authorized is-you" 
+          routerLink="limpeza-simuladores" routerLinkActive="active">
+          
           <div class="card-avatar" style="--avatar-bg: #0057B8;">
             <span>LIMP</span>
           </div>
@@ -35,10 +22,13 @@
             <div class="card-meta">Você</div>
           </div>
           <span class="card-status ok">Autorizado</span>
+
         </article>
 
         <!-- card 2 -->
-        <article class="person-card is-authorized">
+        <article 
+          class="person-card"
+          routerLink="registro-aulas" routerLinkActive="active">
           <div class="card-avatar" style="--avatar-bg: #CE0058;">
             <span>AUL</span>
           </div>
@@ -50,7 +40,9 @@
         </article>
 
         <!-- card 3 -->
-        <article class="person-card is-authorized">
+        <article 
+          class="person-card"
+          routerLink="manutencao-simuladores" routerLinkActive="active">
           <div class="card-avatar" style="--avatar-bg: #333333;">
             <span>MANT</span>
           </div>
@@ -67,12 +59,14 @@
           <span class="add-text">Adicionar aluno</span>
         </button>
       </div>
+
     </div>
 
-
-    <div class="cards-block">
-      <div class="cards-block-title">Registre</div>
-  
+    <div class="cards-block body">
+     
+       <router-outlet></router-outlet>
     </div>
+
   </div>
+
 </div>
