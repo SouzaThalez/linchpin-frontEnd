@@ -73,7 +73,7 @@
         </header>
 
         <div class="sim-list-wrapper">
-          <div *ngFor="let sim of filteredSimulators" class="sim-card" (click)="selectSimulator(sim)"
+          <div *ngFor="let sim of filteredSimulators" class="sim-card" (click)="openCleanDialog(sim)"
             [class.is-selected]="sim.id === selectedSimulatorId">
             <div class="sim-thumb">
 

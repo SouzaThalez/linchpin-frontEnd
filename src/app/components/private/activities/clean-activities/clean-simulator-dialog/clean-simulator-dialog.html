@@ -1,0 +1,112 @@
+<!-- clean-simulator-dialog.component.html -->
+<div class="modal-header">
+    <div class="header-container">
+        <div class="simulator-image">
+            <div class="simulator-thumb">
+                <img *ngIf="data?.simulator?.image" [src]="data?.simulator?.image" alt="" />
+                <span *ngIf="!data?.simulator?.image">
+                    {{ data?.simulator?.code || 'SIM' }}
+                </span>
+            </div>
+            <div class="simulator-meta">
+                <span class="sim-name">{{ data?.simulator?.name }}</span>
+                <span class="sim-class">{{ data?.className }}</span>
+            </div>
+        </div>
+
+        <div class="header-description">
+            <span>
+                A <b>limpeza</b> do simulador garante durabilidade e conservação da peça.
+                Registre abaixo os dados dessa manutenção rápida.
+            </span>
+        </div>
+    </div>
+</div>
+
+<mat-dialog-content class="mat-typography">
+    <form class="dialog-body" [formGroup]="form">
+        <div class="dialog-container">
+             <div class="dialog-title-inline">
+                <h2>Categoria</h2>
+            </div>
+            <h2 class="categ-title">Data da limpeza</h2>
+        </div>
+
+        <div class="dialog-container dialog-line">
+            <div class="sub-item">
+                <div class="check-box-container">
+                    <mat-radio-group formControlName="cleaningCategory" class="radio-inline">
+                        <mat-radio-button value="primária">Primária</mat-radio-button>
+                        <mat-radio-button value="secundária">Secundária</mat-radio-button>
+                    </mat-radio-group>
+                </div>
+                <div class="check-box-description">
+                           <div class="cleaning-desc">
+                <ng-container *ngIf="selectedCleaningCategory === 'primária'; else secondaryDesc">
+                    <p>
+                        <strong>Limpeza primária</strong>: higienização rápida e superficial, feita logo após o uso do
+                        simulador,
+                        usando produto indicado pelo laboratório.
+                    </p>
+                </ng-container>
+                <ng-template #secondaryDesc>
+                    <p>
+                        <strong>Limpeza secundária</strong>: limpeza mais completa, incluindo pontos de maior contato e
+                        partes
+                        móveis, podendo exigir produto específico e registro detalhado.
+                    </p>
+                </ng-template>
+            </div>
+                </div>
+            </div>
+
+            <div class="sub-item">
+                <mat-form-field appearance="outline" class="medium-date-picker">
+                    <mat-label>Escolha uma data...</mat-label>
+                    <input matInput [matDatepicker]="picker" formControlName="date" />
+                    <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                    <mat-datepicker #picker></mat-datepicker>
+                </mat-form-field>
+            </div>
+        </div>
+
+        <div class="dialog-container">
+            <div class="simulator-code">
+                <mat-form-field class="code-field" appearance="outline">
+                    <mat-label>Código</mat-label>
+                    <mat-select formControlName="simulatorCode">
+                        <mat-option [value]="data?.simulator?.code">
+                            {{ data?.simulator?.code }}
+                        </mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </div>
+
+        </div>
+
+        <div class="dialog-container">
+            <div class="dialog-title-inline">
+                <h2>Achados durante a limpeza</h2>
+            </div>
+            <mat-checkbox class="maintenance-checkbox" (change)="checkBox($event.checked)">
+                Nenhum
+            </mat-checkbox>
+        </div>
+
+        <div class="text-area-container" *ngIf="checked; else showTextArea">
+            <p class="text-msg">{{ textMsg }}</p>
+        </div>
+
+        <ng-template #showTextArea>
+            <mat-form-field class="textarea-form" appearance="outline">
+                <mat-label>Durante a limpeza deste simulador...</mat-label>
+                <textarea matInput rows="3" formControlName="findings"></textarea>
+            </mat-form-field>
+        </ng-template>
+    </form>
+</mat-dialog-content>
+
+<mat-dialog-actions class="dialog-actions">
+    <button class="default-btn cancel-btn" mat-dialog-close>Cancelar</button>
+    <button class="default-btn confirm-btn" (click)="onSubmit()">Confirmar</button>
+</mat-dialog-actions>

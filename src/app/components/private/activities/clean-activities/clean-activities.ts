@@ -1,6 +1,8 @@
 import { Component } from '@angular/core';
 import { SimulatorData } from '../../../../data/simulatorData';
 import { Simulator } from '../../../../models/simulatorModel';
+import { CleanSimulatorDialog } from './clean-simulator-dialog/clean-simulator-dialog';
+import { MatDialog } from '@angular/material/dialog';
 
 @Component({
   selector: 'app-clean-activities',
@@ -34,9 +36,7 @@ export class CleanActivities {
     notes: '',
   };
 
-  constructor() {
-  
-  }
+  constructor(private dialog: MatDialog) {}
 
   ngOnInit() {
     this.applyFilter();
@@ -75,6 +75,19 @@ export class CleanActivities {
   selectSimulator(sim: Simulator) {
     this.selectedSimulatorId = sim.id;
     this.selectedSimulator = sim;
+  }
+  
+  openCleanDialog(sim: any) {
+    this.dialog.open(CleanSimulatorDialog, {
+      width: '720px',
+      maxWidth: '95vw',
+      data: {
+        simulator: sim,
+        className: this.getClassName(this.activeClassId),
+      },
+      autoFocus: false,
+      panelClass: 'clean-dialog-panel',
+    });
   }
 
   clearSelected() {

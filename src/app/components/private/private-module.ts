@@ -6,11 +6,19 @@ import { SidePanel } from './side-panel/side-panel';
 import { Private } from './private';
 import { MyLesson } from './my-lesson/my-lesson';
 import { Activities } from './activities/activities';
-import { CleanActivities } from './activities/clean-activities/clean-activities';
 import { LessonActivities } from './activities/lesson-activities/lesson-activities';
 import { ManitenceActivities } from './activities/manitence-activities/manitence-activities';
-import { FormsModule } from '@angular/forms';
-
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { CleanSimulatorDialog } from './activities/clean-activities/clean-simulator-dialog/clean-simulator-dialog';
+import { MatSelectModule } from '@angular/material/select';
+import { MatNativeDateModule } from '@angular/material/core';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatRadioModule } from '@angular/material/radio';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatDialogModule } from '@angular/material/dialog';
+import { CleanActivities } from './activities/clean-activities/clean-activities';
 
 @NgModule({
   declarations: [
@@ -18,14 +26,27 @@ import { FormsModule } from '@angular/forms';
     SidePanel,
     MyLesson,
     Activities,
-    CleanActivities,
     LessonActivities,
-    ManitenceActivities
+    ManitenceActivities,
+    CleanSimulatorDialog,
+    CleanSimulatorDialog,
+    CleanActivities
   ],
   imports: [
     CommonModule,
     PrivateRoutingModule,
-    FormsModule
+    FormsModule,
+    ReactiveFormsModule,
+    MatDialogModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatRadioModule,
+    MatCheckboxModule,
+    MatDatepickerModule,
+    MatNativeDateModule,
+    MatSelectModule, 
+  
+
   ]
 })
 export class PrivateModule { }

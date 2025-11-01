@@ -7,13 +7,11 @@
   <div class="team-panel">
 
     <div class="cards-block b-header">
-    
+
       <div class="cards-grid">
         <!-- card 1 -->
-        <article 
-          class="person-card is-authorized is-you" 
-          routerLink="limpeza-simuladores" routerLinkActive="active">
-          
+        <article class="person-card is-authorized is-you" routerLink="limpeza-simuladores" routerLinkActive="active">
+
           <div class="card-avatar" style="--avatar-bg: #0057B8;">
             <span>LIMP</span>
           </div>
@@ -26,9 +24,7 @@
         </article>
 
         <!-- card 2 -->
-        <article 
-          class="person-card"
-          routerLink="registro-aulas" routerLinkActive="active">
+        <article class="person-card" routerLink="registro-aulas" routerLinkActive="active">
           <div class="card-avatar" style="--avatar-bg: #CE0058;">
             <span>AUL</span>
           </div>
@@ -40,9 +36,18 @@
         </article>
 
         <!-- card 3 -->
-        <article 
-          class="person-card"
-          routerLink="manutencao-simuladores" routerLinkActive="active">
+        <article class="person-card" routerLink="" routerLinkActive="">
+          <div class="card-avatar" style="--avatar-bg: #c1a524;">
+            <span>CEN</span>
+          </div>
+          <div class="card-info">
+            <div class="card-name">Acompanhamento de Cenários</div>
+            <div class="card-meta">Tecnicos de simulação</div>
+          </div>
+          <span class="card-status bad">Não autorizado</span>
+        </article>
+        <!-- card 4 -->
+        <article class="person-card" routerLink="manutencao-simuladores" routerLinkActive="active">
           <div class="card-avatar" style="--avatar-bg: #333333;">
             <span>MANT</span>
           </div>
@@ -53,18 +58,21 @@
           <span class="card-status bad">Não autorizado</span>
         </article>
 
-        <!-- card "add" -->
+       
+        <!-- CARD ADD
         <button class="person-card add-card" type="button">
           <span class="add-icon">+</span>
           <span class="add-text">Adicionar aluno</span>
-        </button>
+        </button> -->
+
+
       </div>
 
     </div>
 
     <div class="cards-block body">
-     
-       <router-outlet></router-outlet>
+
+      <router-outlet></router-outlet>
     </div>
 
   </div>
