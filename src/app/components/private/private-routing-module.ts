@@ -6,36 +6,49 @@ import { Activities } from './activities/activities';
 import { CleanActivities } from './activities/clean-activities/clean-activities';
 import { LessonActivities } from './activities/lesson-activities/lesson-activities';
 import { ManitenceActivities } from './activities/manitence-activities/manitence-activities';
+import { Events } from './events/events';
+import { CleanEvent } from './events/clean-event/clean-event';
 
 const routes: Routes = [
   {
     path: '',
     component: Private,
     children:[
-    {
-      path:'minhas-aulas',
-      component: MyLesson
-    },
-    {
-      path:'atividades',
-      component: Activities,
-      children:[
-        {
-          path:'limpeza-simuladores',
-          component:CleanActivities
-        },
-         {
-          path:'registro-aulas',
-          component:LessonActivities
-        },
-         {
-          path:'manutencao-simuladores',
-          component:ManitenceActivities
-        }
-      ]
-    }
-    ]
-  }
+      {
+        path:'minhas-aulas',
+        component: MyLesson
+      },
+      {
+        path:'atividades',
+        component: Activities,
+        children:[
+          {
+            path:'limpeza-simuladores',
+            component:CleanActivities
+          },
+          {
+            path:'registro-aulas',
+            component:LessonActivities
+          },
+          {
+            path:'manutencao-simuladores',
+            component:ManitenceActivities
+          }
+        ]
+      },
+      {
+        path: 'eventos',
+        component: Events,
+        children:[
+          {
+            path:'evento-limpeza',
+            component:CleanEvent
+          }
+        ]
+      }
+    ],
+  },
+ 
 ];
 
 @NgModule({

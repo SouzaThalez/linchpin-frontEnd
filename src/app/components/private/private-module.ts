@@ -19,6 +19,8 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatDialogModule } from '@angular/material/dialog';
 import { CleanActivities } from './activities/clean-activities/clean-activities';
+import { Events } from './events/events';
+import { CleanEvent } from './events/clean-event/clean-event';
 
 @NgModule({
   declarations: [
@@ -30,7 +32,9 @@ import { CleanActivities } from './activities/clean-activities/clean-activities'
     ManitenceActivities,
     CleanSimulatorDialog,
     CleanSimulatorDialog,
-    CleanActivities
+    CleanActivities,
+    Events,
+    CleanEvent
   ],
   imports: [
     CommonModule,

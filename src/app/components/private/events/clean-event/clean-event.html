@@ -1,0 +1,71 @@
+<div class="page">
+
+    <div class="page-header">
+        <span class="clean-title">Registros de Limpezas - </span>
+        <span class="clean-subtitle">
+            Acompanhe todo o processo de <strong>limpeza de simuladores</strong> e registre.
+        </span>
+    </div>
+
+    <div class="days-badge-bar">
+        <button *ngFor="let d of days" type="button" class="day-badge" [class.is-active]="d.value === selectedDay"
+            (click)="onSelectDay(d.value)">
+            <span class="badge-icon" *ngIf="d.value === 'todas'">
+                <span class="material-symbols-outlined">3</span>
+            </span>
+            <span class="badge-label">{{ d.label }}</span>
+        </button>
+    </div>
+
+    <div class="page-panel">
+
+        <div class="clean-list">
+            <div class="clean-row" *ngFor="let item of cleanItems">
+              
+                <div class="clean-date">
+                    <span class="month">{{ item.month }}</span>
+                    <span class="day">{{ item.day }}</span>
+                </div>
+
+                <div class="clean-info">
+                    <div class="clean-title">
+                        {{ item.title }}
+                    </div>
+                    <div class="clean-sub">
+                        <span class="muted">Tipo:</span> {{ item.type }}
+                    </div>
+                    <div class="clean-select-line">
+                        <div class="select-block">
+                            <label class="select-label">Responsável</label>
+                            <div class="select-value">
+                                <img *ngIf="item.responsable?.avatar" [src]="item.responsable.avatar" class="avatar"
+                                    alt="" />
+                                <span>{{ item.responsable.name }} -</span>
+                                <span>Técnico</span>
+                                <!-- <span class="chevron material-symbols-outlined">expand_more</span> -->
+                            </div>
+                        </div>
+                        <button class="expand-btn" type="button">
+                            <!-- <span class="material-symbols-outlined">expand_more</span> -->
+                        </button>
+                    </div>
+                </div>
+
+                <div class="clean-simulator">
+                    <label class="select-label">Selecionar simulador</label>
+                    <div class="select-value">
+                        <span class="sim-icon material-symbols-outlined">smart_toy</span>
+                        <span>{{ item.simulator.name || 'Selecione o simulador' }}</span>
+                        <span class="chevron material-symbols-outlined">expand_more</span>
+                    </div>
+                </div>
+
+       
+                <div class="clean-price">
+                    <span class="price-label">R$ 0,00</span>
+                    <span class="price-sub">por registro</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
